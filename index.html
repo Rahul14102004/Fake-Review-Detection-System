@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake Review Detection</title>
+</head>
+<body>
+    <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #667eea, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        width: 400px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        resize: none;
+    }
+
+    button {
+        background: #667eea;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    button:hover {
+        background: #5a67d8;
+    }
+
+    .fake {
+        color: red;
+        font-weight: bold;
+    }
+
+    .genuine {
+        color: green;
+        font-weight: bold;
+    }
+</style>
+
+
+<div class="container">
+    <h2>🕵️ Fake Review Detection</h2>
+
+    <form method="POST">
+        <textarea name="review" rows="5" placeholder="Enter review here..."></textarea>
+        <br><br>
+        <button type="submit">Check Review</button>
+    </form>
+
+    {% if result %}
+        <h3 class="{{ 'fake' if 'Fake' in result else 'genuine' }}">
+            {{ result }}
+        </h3>
+    {% endif %}
+</div>
+
+</body>
+</html>
